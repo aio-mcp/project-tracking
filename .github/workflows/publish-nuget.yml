@@ -134,13 +134,12 @@ jobs:
             package_id="${name%.*}"
             package_version="${name#"${package_id}."}"
             index_url="https://api.nuget.org/v3-flatcontainer/${package_id,,}/index.json"
-            if curl -fsSL "${index_url}" | grep -q "\"${package_version}\""; then
+            if curl -fsSL "${index_url}" 2>/dev/null | grep -q "\"${package_version}\""; then
               echo "${package_id} ${package_version} is already published; skipping."
               continue
             fi
             echo "Pushing ${package}..."
             dotnet nuget push "${package}" \
               --api-key "${NUGET_API_KEY}" \
-              --source "https://api.nuget.org/v3/index.json" \
-              --verbosity detailed
+              --source "https://api.nuget.org/v3/index.json"
           done
