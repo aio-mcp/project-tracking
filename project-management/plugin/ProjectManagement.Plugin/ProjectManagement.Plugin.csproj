@@ -6,12 +6,13 @@
     <Nullable>enable</Nullable>
     <RootNamespace>ProjectManagement.Plugin</RootNamespace>
     <AssemblyName>ProjectManagement.Plugin</AssemblyName>
-    <PackageId>ProjectManagement.Plugin</PackageId>
+    <PackageId>AioMcp.Plugins.ProjectManagement</PackageId>
     <Version>1.0.0</Version>
     <Authors>aio-plugins</Authors>
     <Company>aio-mcp</Company>
     <Description>AIO MCP plugin for general-purpose project management and AI work tracking: projects, epics, tickets, subtasks, persistent ticket context, comments, status messages, resources, dependencies, activity history, search, atomic JSON filesystem storage and workflow skills.</Description>
     <PackageTags>aio;mcp;plugin;project-management;work-tracking;tickets;epics;context;skills</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,6 +29,7 @@
 
   <ItemGroup>
     <None Include="aio.plugin.json" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="lib/net10.0" />
+    <None Include="README.md" Pack="true" PackagePath="\" Link="README.md" />
   </ItemGroup>
 
 </Project>
