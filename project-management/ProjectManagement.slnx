@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="sdk/ProjectManagement.Sdk/ProjectManagement.Sdk.csproj" />
+  <Project Path="plugin/ProjectManagement.Plugin/ProjectManagement.Plugin.csproj" />
+  <Project Path="tests/ProjectManagement.Sdk.Tests/ProjectManagement.Sdk.Tests.csproj" />
+  <Project Path="tests/ProjectManagement.Plugin.Tests/ProjectManagement.Plugin.Tests.csproj" />
+</Solution>

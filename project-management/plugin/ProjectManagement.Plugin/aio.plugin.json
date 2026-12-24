@@ -1,0 +1,36 @@
+{
+  "id": "aio.project-management",
+  "name": "AIO Project Management",
+  "version": "1.0.0",
+  "description": "General-purpose, profession-agnostic project management and AI work tracking for AIO MCP: projects, epics, tickets, subtasks, persistent ticket context, comments, status messages, resources, dependencies, append-only activity history, search and reusable workflow skills.",
+  "publisher": "aio-plugins",
+  "sdkVersion": "1.0.0",
+  "entryAssembly": "ProjectManagement.Plugin.dll",
+  "entryType": "ProjectManagement.Plugin.ProjectManagementPlugin",
+  "permissions": [
+    "FileSystemRead",
+    "FileSystemWrite"
+  ],
+  "contributions": {
+    "categories": [
+      "project-management"
+    ],
+    "capabilities": [
+      "project-management.project",
+      "project-management.epic",
+      "project-management.ticket",
+      "project-management.context",
+      "project-management.comment",
+      "project-management.status",
+      "project-management.resource",
+      "project-management.activity",
+      "project-management.search"
+    ],
+    "skills": [
+      "project-management",
+      "project-management-context",
+      "project-management-software-workflow",
+      "project-management-general-workflow"
+    ]
+  }
+}
