@@ -3,6 +3,12 @@ name: Publish NuGet Packages
 on:
   release:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish from (for example v1.0.0)
+        required: true
+        type: string
 
 # Avoid overlapping publishes for the same release tag while allowing later releases to proceed independently.
 concurrency:
@@ -26,7 +32,7 @@ jobs:
       - name: Check out release tag
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
           fetch-depth: 0
 
       - name: Set up .NET SDK
@@ -38,7 +44,7 @@ jobs:
         id: version
         shell: bash
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           set -euo pipefail
           version="${RELEASE_TAG#v}"
@@ -124,9 +130,17 @@ jobs:
         run: |
           set -euo pipefail
           for package in artifacts/packages/*.nupkg; do
+            name="$(basename "${package}" .nupkg)"
+            package_id="${name%.*}"
+            package_version="${name#"${package_id}."}"
+            index_url="https://api.nuget.org/v3-flatcontainer/${package_id,,}/index.json"
+            if curl -fsSL "${index_url}" | grep -q "\"${package_version}\""; then
+              echo "${package_id} ${package_version} is already published; skipping."
+              continue
+            fi
             echo "Pushing ${package}..."
             dotnet nuget push "${package}" \
               --api-key "${NUGET_API_KEY}" \
               --source "https://api.nuget.org/v3/index.json" \
-              --skip-duplicate
+              --verbosity detailed
           done
